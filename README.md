@@ -3,12 +3,11 @@
 [![CI](https://github.com/realsyncdynamics-spec/realsync-agent-os/actions/workflows/ci.yml/badge.svg)](https://github.com/realsyncdynamics-spec/realsync-agent-os/actions/workflows/ci.yml)
 [![Node.js 20](https://img.shields.io/badge/Node.js-20_LTS-green?logo=node.js)](https://nodejs.org)
 [![Docker](https://img.shields.io/badge/Docker-ready-blue?logo=docker)](https://docker.com)
-[![EU AI Act](https://img.shields.io/badge/EU_AI_Act_2024%2F1689-konform-yellow)](https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:32024R1689)
 [![Terraform](https://img.shields.io/badge/Terraform-1.7-purple?logo=terraform)](https://terraform.io)
 [![License: MIT](https://img.shields.io/badge/License-MIT-lightgrey)](LICENSE)
 
-**EU-konformes AI-Agenten-SaaS für KMU in Deutschland.**  
-Automatisiert wiederkehrende Geschäftsprozesse mit nachvollziehbaren KI-Entscheidungen, menschlicher Freigabe und vollständigem Audit-Log.
+**AI-Agenten-SaaS für KMU in Deutschland, ausgelegt auf Anforderungen des EU AI Act.**  
+Automatisiert wiederkehrende Geschäftsprozesse mit nachvollziehbaren KI-Entscheidungen, menschlicher Freigabe und einem Audit-Log der Agentenaktionen.
 
 > Zielgruppe: KMU Deutschland, 5–50 Mitarbeiter | Plans: Free · €29 · €99/Monat
 
@@ -88,7 +87,7 @@ git push origin main
 Nach erfolgreichem Deploy:
 ```bash
 SERVICE_URL=$(gcloud run services describe realsync-backend --region europe-west1 --format 'value(status.url)')
-curl "$SERVICE_URL/health"        # → {"status":"ok","eu_ai_act_compliant":true,...}
+curl "$SERVICE_URL/health"        # → {"status":"ok",...}  (Feld eu_ai_act_compliant ist ein technisches Flag, keine Konformitätsaussage; Umbenennung offen, R10)
 curl "$SERVICE_URL/health/ready"  # → {"status":"ready","checks":{"database":...,"redis":...}}
 ```
 
@@ -216,13 +215,15 @@ realsync-agent-os/
 
 ---
 
-## EU AI Act Konformität
+## Umsetzung von EU-AI-Act-Anforderungen
+
+> Technische Maßnahmen, die einzelne Pflichten adressieren. Keine geprüfte Konformitätsbewertung oder Zertifizierung; ob und welche Pflichten gelten, hängt vom konkreten Einsatz ab.
 
 | Artikel | Maßnahme | Implementierung |
 |---|---|---|
 | Art. 5 | Verbotene Praktiken | `compliance-agent` `scan_for_prohibited` |
 | Art. 9 | Risikomanagement | Risk-Tiers in Playbooks, `assess_workflow_risk` |
-| Art. 12 | Protokollierung | `audit_logs` Tabelle, Append-Only, Export |
+| Art. 12 | Protokollierung | `audit_logs` Tabelle, Export (Schutz gegen Änderung/Löschung auf Datenbankebene noch offen) |
 | Art. 14 | Menschliche Aufsicht | `approvals` Route, Human-Gate in Playbooks |
 | Art. 50 | Transparenzpflicht | `ai_generated: true` in allen Agent-Responses, Metadaten in Rechnungsarchiv |
 

@@ -2,7 +2,7 @@
 
 // routes/workflows.js
 // Express Router für Workflow-Management
-// EU-AI-Act konform: vollständiges Audit-Logging für alle Mutationen
+// Audit-Logging für alle Mutationen (ausgerichtet auf EU AI Act Art. 12)
 
 const express = require('express');
 const { v4: uuidv4 } = require('uuid');

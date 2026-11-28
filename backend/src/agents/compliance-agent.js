@@ -351,7 +351,7 @@ Respond with JSON only:
             .slice(0, 5)
             .map(([action, count]) => ({ action, count })),
           compliance_indicators: {
-            audit_coverage: '100%',
+            audit_coverage: null, // R10: nicht gemessen; kein fester Wert ohne Messung
             human_oversight_events: approvalEntries.length,
             anomalies_detected: errorEntries.length,
           },

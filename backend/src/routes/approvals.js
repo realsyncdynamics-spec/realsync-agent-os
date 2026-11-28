@@ -3,7 +3,7 @@
 /**
  * RealSyncDynamics Agent-OS — Human-Approval Workflow Routes
  *
- * EU AI Act Art. 14 compliant: every approval/rejection decision is written
+ * Aligned with EU AI Act Art. 14 (human oversight): every approval/rejection decision is written
  * to audit_logs so there is a full, immutable record of human oversight.
  *
  * SQL schema reference (tables already exist in the database):

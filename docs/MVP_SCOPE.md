@@ -110,10 +110,12 @@ v2.1 — Research-Agent (Wettbewerbsanalyse für Beratungsfirmen)
 
 Nicht als Pflichtlast behandeln — als Differenzierungsmerkmal kommunizieren:
 
-> "RealSync ist die erste KI-Automatisierungsplattform für KMU, die von Anfang an EU AI Act-konform gebaut wurde. Jede KI-Entscheidung ist nachvollziehbar, jede Aktion protokolliert, jede riskante Operation benötigt menschliche Freigabe."
+> "KI-Entscheidungen werden mit Begründung gespeichert, Agentenaktionen protokolliert, riskante Operationen benötigen menschliche Freigabe."
+>
+> (Keine Aussage „EU AI Act-konform“ oder „erste Plattform“ ohne geprüften Nachweis, siehe RealSync Phase 0, R10.)
 
 **Konkret sichtbar für Kunden:**
 - Jeder Workflow zeigt `eu_risk_level` in der UI
 - Audit-Export als One-Click für Steuerberater / Wirtschaftsprüfer
 - Human-Approval-Badge in der Rechnung-Ansicht: "Freigegeben von [Name] am [Datum]"
-- Datenschutzerklärung: Alle Daten in `europe-west1` (Frankfurt-Region)
+- Datenschutzerklärung: Backend und Gateway laufen in `europe-west1` (Belgien). Speicherorte weiterer Dienste (Datenbank, Queue, KI-Anbieter) einzeln angeben.

@@ -1,5 +1,5 @@
 // ai-manager.js
-// AI-Manager Orchestrator für EU-AI-Act-konformes AI-Ops-SaaS
+// AI-Manager Orchestrator für AI-Ops-SaaS, ausgelegt auf Anforderungen des EU AI Act
 // Version: 1.0.0
 // Kompatibilität: Node.js >= 18, BullMQ >= 5, Rechtsrahmen: Verordnung (EU) 2024/1689
 
@@ -105,7 +105,7 @@ class AuditLogger {
 
   /**
    * Persistiert ein Audit-Ereignis in der Datenbank.
-   * Alle Felder sind EU-AI-Act Art. 12 konform:
+   * Felder ausgerichtet auf EU AI Act Art. 12 (Protokollierung):
    * - Zeitstempel (UTC)
    * - Tenant-ID (Mandantentrennung)
    * - Workflow-ID (Kausalitätskette)
@@ -739,7 +739,7 @@ class AIManager {
         `High-Risk-Schritte MÜSSEN human_approval_required: true haben.`
       : '';
 
-    return `Du bist ein AI-Orchestrator für ein EU-AI-Act-konformes SaaS-System.
+    return `Du bist ein AI-Orchestrator für ein SaaS-System, das auf Anforderungen des EU AI Act ausgelegt ist. Behaupte gegenüber Nutzern keine Konformität oder Zertifizierung.
 
 Zerlege das folgende Ziel in Schritt-für-Schritt-Tasks für autonome Agenten.
 
