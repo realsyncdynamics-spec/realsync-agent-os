@@ -3,7 +3,7 @@
 // middleware/audit.js
 // EU AI Act Art. 12 — Audit-Logging-Middleware
 // Loggt alle schreibenden Requests (POST/PATCH/DELETE/PUT) in audit_logs Tabelle.
-// Unveränderliche Aufzeichnung für Konformitätsnachweise.
+// Aufzeichnung für Nachweise. Schutz gegen Änderung/Löschung auf Datenbankebene noch offen (R10).
 
 const pool = require('../db');
 

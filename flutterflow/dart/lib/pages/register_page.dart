@@ -235,7 +235,7 @@ class _RegisterPageState extends State<RegisterPage> {
 
                 const SizedBox(height: 24),
                 Text(
-                  'Mit der Registrierung stimmst du den AGB und der\nDatenschutzerklärung (DSGVO-konform) zu.',
+                  'Mit der Registrierung stimmst du den AGB und der\nDatenschutzerklärung zu.',
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 11, color: Colors.grey[500]),
                 ),

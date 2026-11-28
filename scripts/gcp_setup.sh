@@ -60,7 +60,7 @@ else
   gcloud artifacts repositories create "${REGISTRY_NAME}" \
     --repository-format=docker \
     --location="${REGION}" \
-    --description="RealSync Agent-OS container images — EU AI Act compliant" \
+    --description="RealSync Agent-OS container images" \
     --project="${PROJECT_ID}"
   echo "  ✓ Repository created."
 fi

@@ -1,5 +1,5 @@
 -- RealSyncDynamics Agent-OS Database Schema
--- Version 1.0.0 | EU-AI-Act konform (Art. 12 Logging)
+-- Version 1.0.0 | Protokollierung ausgerichtet auf EU AI Act Art. 12
 -- Führe aus: psql $DATABASE_URL -f schema.sql
 
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";  -- für gen_random_uuid()
